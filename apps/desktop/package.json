@@ -1,0 +1,40 @@
+{
+  "name": "@taskflow-os/desktop",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --dir",
+    "dist": "electron-builder",
+    "release:check": "npm run build && npm run test",
+    "typecheck": "npm --prefix apps/web run lint",
+    "docs:check": "python scripts/check_release_docs.py",
+    "validate": "npm run typecheck && npm run test && npm run build && npm run docs:check"
+  },
+  "build": {
+    "appId": "com.taskflow.os",
+    "productName": "TaskFlow OS",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "dependencies": {}
+}

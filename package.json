@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-os-real",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "api": "cd apps/api && python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "desktop": "npm --prefix apps/desktop run dev",
+    "test": "npm --prefix apps/web run test",
+    "release:check": "npm run build && npm run test",
+    "typecheck": "npm --prefix apps/web run lint",
+    "docs:check": "python scripts/check_release_docs.py",
+    "validate": "npm run typecheck && npm run test && npm run build && npm run docs:check"
+  }
+}

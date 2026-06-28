@@ -1,0 +1,1 @@
+export interface UserPreferences { compactMode:boolean; glassLevel:number; animations:boolean; ambientSound:boolean; reminderPersistence:boolean; defaultReminderMinutes:number; autoBackupMinutes:number; }
